@@ -1,0 +1,23 @@
+* Como ler arquivos em Rust
+
+Precisamos usar a std::fs::File para abrir o arquivo e a std::io::prelude::*; para ler e converter em string,
+no main vamos iniciar uma variável recebendo o arquivo
+
+fn main(){
+    let mut arquivo = File::open("nome_do_arquivo").expect("texto de erro");
+    //depois eu defino aonde o conteúdo dele irá ser salvo
+    let mut content = new String();
+
+    //e aqui você lê e salva como string na variável
+    arquivo.read_to_string(&mut content).expect("Não conseguiu ler o arquivo");
+}
+
+* Como criar arquivos e escrever
+
+    //Importamos as mesmas bibliotecas da leitura, mas agora no arquivo utilizamos o create e o nome dele
+    let mut arquivo = File::create("testando.txt").expect("Erro ao criar o arquivo");
+
+    //e para escrever um write_all e o content
+    arquivo.write_all(b"Testando escrita em arquivo").expect("Erro ao escrever no arquivo");
+
+* Traits
